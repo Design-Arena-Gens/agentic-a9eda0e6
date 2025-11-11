@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05070f;
+  --foreground: #f8fafc;
+  --panel: rgba(12, 17, 32, 0.82);
+  --panel-border: rgba(148, 163, 184, 0.12);
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --glow-top: rgba(14, 118, 253, 0.32);
+  --glow-bottom: rgba(220, 38, 154, 0.36);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--background);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius-lg: 1.5rem;
+  --radius-xl: 2.25rem;
+  --shadow-glow: 0 0 120px rgba(37, 99, 235, 0.25);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at top,
+      var(--glow-top),
+      transparent 55%
+    ),
+    radial-gradient(circle at bottom, var(--glow-bottom), transparent 50%),
+    linear-gradient(160deg, #030307 0%, #05070f 40%, #07061d 100%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.38);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.36);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
